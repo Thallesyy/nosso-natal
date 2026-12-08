@@ -1,0 +1,6 @@
+_*.html
+_check*.js
+__pycache__/
+.DS_Store
+Thumbs.db
+.remember/
