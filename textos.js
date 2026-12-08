@@ -12,7 +12,6 @@ var TEXTOS = {
   botao: 'abrir o presente',
   // a frase de cima muda sozinha com a data do celular
   faltam: 'faltam {n} dias pro nosso primeiro Natal',
-  falta1: 'falta 1 dia pro nosso primeiro Natal',
   vespera: 'hoje é véspera do nosso primeiro Natal',
   natal: 'feliz Natal, meu amor',
   depois: 'o nosso primeiro Natal',
