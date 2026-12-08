@@ -399,11 +399,14 @@
     if (midiaAtual) { soltarMidia(midiaAtual); midiaAtual = null; }
     var m = midiaEl(l, false);
     m.style.objectPosition = '50% ' + Math.round((l.foco === undefined ? 0.35 : l.foco) * 100) + '%';
-    if (l.video) { m.loop = true; m.autoplay = true; m.muted = true; m.preload = 'auto'; m.src = 'videos/' + nome + '.mp4'; }
+    if (l.video) {
+      m.loop = true; m.autoplay = true; m.muted = true; m.preload = 'auto'; m.src = 'videos/' + nome + '.mp4';
+      m.addEventListener('loadedmetadata', function () { if (m === midiaAtual) pol.classList.toggle('deitada', m.videoWidth > m.videoHeight * 1.1); });
+    }
     pFoto.appendChild(m); midiaAtual = m;
     if (l.video) { var pr = m.play(); if (pr && pr.catch) pr.catch(function () {}); }
     pol.classList.toggle('video', !!l.video);
-    pol.classList.toggle('deitada', !!(info.w && info.w > info.h * 1.1) || nome === 'v024');
+    pol.classList.toggle('deitada', !!(info.w && info.w > info.h * 1.1));
     somVideo(false);
     $('pLegenda').textContent = l.legenda || '';
     $('pConta').textContent = (k + 1) + ' / ' + LEM.length;
@@ -426,6 +429,7 @@
   }
   function fecharLembranca() {
     if (!aberta) return;
+    somVideo(false);  // se o vídeo estava com som, a caixinha volta a tocar (ainda dentro do toque)
     var c = doAlbum ? { x: W / 2, y: H * 0.46 } : centroGlobo();
     pol.style.setProperty('--dx', Math.round(c.x - W / 2) + 'px');
     pol.style.setProperty('--dy', Math.round(c.y - H * 0.46) + 'px');
@@ -613,7 +617,7 @@
     if (amostra.length < 90) return;
     var soma = 0; for (var i = 0; i < amostra.length; i++) soma += amostra[i];
     var media = soma / amostra.length; amostra = [];
-    if (media > 0.027 && pixelRatio > 1) { pixelRatio = Math.max(1, pixelRatio * 0.75); renderer.setPixelRatio(pixelRatio); medir(); }
+    if (media > 0.04 && pixelRatio > 1) { pixelRatio = Math.max(1, pixelRatio * 0.8); renderer.setPixelRatio(pixelRatio); medir(); }
     if (relogio > 25 && !firme) { firme = true; try { sessionStorage.removeItem('natal-recarregou'); } catch (e) {} }
   }
 
@@ -674,7 +678,7 @@
   window.addEventListener('orientationchange', function () { setTimeout(medir, 250); });
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) { if (musicaLigada) audio.pause(); }
-    else if (musicaLigada) { var pr = audio.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    else if (musicaLigada && !voltarMusica) { var pr = audio.play(); if (pr && pr.catch) pr.catch(function () {}); }
   });
 
   /* ---------- monta tudo ---------- */
@@ -724,6 +728,9 @@
             triangulos: renderer.info.render.triangles, texturas: renderer.info.memory.textures, caixa: caixa && { dur: caixa.dur, pico: caixa.pico, ms: caixa.ms, erros: caixa.erros, notas: caixa.notas, como: caixa.como } };
         },
         zoom: function (z) { zoomTeste = z; quadro(0); },
+        // finge que a música ainda não ficou pronta (pra testar o toque antes dela)
+        refazerMusica: function (ms) { caixa = null; setTimeout(prepararMusica, ms || 2000); },
+        audio: function () { return { src: (audio.getAttribute('src') || '').slice(0, 40), silencio: audio.getAttribute('src') === SILENCIO, parado: audio.paused, t: audio.currentTime, ligada: musicaLigada, erro: musicaErro }; },
         globo: globo, cam: cam
       };
       quadro(0);

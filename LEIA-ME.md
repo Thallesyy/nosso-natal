@@ -18,7 +18,7 @@ e, atrás, a chavinha da caixinha de música com cabo de coração.
 3. Depois de cada sacudida forte, **uma lembrança sai do globo** numa polaroid, com legenda. Pode ser
    foto ou vídeo (o vídeo começa mudo; tem um botão de som no canto). Toca na polaroid pra guardar.
 4. Depois de 8 lembranças, aparece **a cartinha**. Daí em diante ela fica num botão.
-5. O botão **"todas as lembranças"** abre o álbum com todas (57: 51 fotos e 6 vídeos).
+5. O botão **"todas as lembranças"** abre o álbum com todas (52: 47 fotos e 5 vídeos).
 6. Arrastar o dedo gira em volta do globo; **dois dedos** chegam mais perto (pra ver os bonequinhos).
 
 A frase de cima muda sozinha com a data do celular: "faltam 17 dias...", "hoje é véspera...",
@@ -36,7 +36,7 @@ A frase de cima muda sozinha com a data do celular: "faltam 17 dias...", "hoje �
 | As lembranças, na ordem em que saem do globo, com as legendas | `LEMBRANCAS` |
 | A música (deixe `null` pra caixinha tocar "Noite Feliz"; ou ponha o caminho de um .mp3) | `MUSICA` |
 
-Cada lembrança é `{ foto: 'f106', legenda: '...' }` ou `{ video: 'v030', legenda: '...' }`.
+Cada lembrança é `{ foto: 'f106', legenda: '...' }` ou `{ video: 'v031', legenda: '...' }`.
 Pode tirar `legenda` (fica só a foto). `foco: 0.2` sobe o corte da foto (0 = topo, 1 = embaixo).
 
 > **As legendas são chute meu pela cara da foto.** Não liguei nenhuma foto a uma data, pra não
@@ -47,7 +47,7 @@ Pode tirar `legenda` (fica só a foto). `foco: 0.2` sobe o corte da foto (0 = to
     python ferramentas/preparar-fotos.py
 
 Ele lê o `textos.js`, copia pra `fotos/` e `videos/` só o que aparece lá (foto com o lado maior em
-1200 px), apaga o que não é mais usado e refaz o `fotos.js`. Os nomes (`f106`, `v030`...) estão no
+1200 px), apaga o que não é mais usado e refaz o `fotos.js`. Os nomes (`f106`, `v031`...) estão no
 `ferramentas/origem.json`, que diz de qual arquivo da pasta `fotos 2` cada um saiu. Se uma foto
 vier de lado, ponha o nome dela no `GIRAR` lá no começo do `preparar-fotos.py`.
 
