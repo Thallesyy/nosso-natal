@@ -85,3 +85,6 @@ Não testei num iPhone de verdade. As partes que mais precisam ser conferidas l�
 - **Os vídeos dentro da polaroid** e o botão de som deles.
 - O desempenho: aqui rodou com 22 chamadas de desenho e 37 mil triângulos; se ficar pesado, o site
   baixa a resolução sozinho.
+
+**No ar:** https://nosso-natal-eight.vercel.app/ (Vercel) · **Repositório:** Thallesyy/nosso-natal
+Pra publicar de novo depois de mudar algo: `vercel deploy --prod` aqui dentro.
